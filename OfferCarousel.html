@@ -3,259 +3,300 @@
 
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Offer Carousel</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offer Carousel</title>
 
-<style>
+    <style>
+        html {
+            -webkit-tap-highlight-color: transparent;
+            scroll-behavior: smooth;
+        }
 
-html {
--webkit-tap-highlight-color:transparent;
-scroll-behavior:smooth;}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Sans-serif;
+            user-select: none;
+            transition: 0.3s;
+        }
 
-* {
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Sans-serif;
-user-select:none;
-transition:0.3s;}
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-body {
-width:100vw;
-height:100vh;
-overflow-x:hidden;
-display:flex;
-justify-content:center;
-align-items:center;}
+        img {
+            pointer-events: none;
+        }
 
-img {
-pointer-events:none;}
+        .Wrapper {
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background-image: url(Offers/background.png);
+            background-size: cover;
+            background-position: center;
+        }
 
-.Wrapper {
-position:absolute;
-width:330px;
-height:330px;
-border-radius:20px;
-display:flex;
-justify-content:center;
-align-items:center;
-overflow:hidden;
-background-image:url(Offers/background.png);
-background-size:cover;
-background-position:center;}
+        .container {
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: scale(0.6)
+        }
 
-.container {
-position:absolute;
-width:330px;
-height:330px;
-display:flex;
-align-items:center;
-justify-content:center;
-transform:scale(0.6)}
+        .slider {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            list-style: none;
+            perspective: 800px;
+        }
 
-.slider {
-position:absolute;
-width:300px;
-height:300px;
-display:flex;
-justify-content:center;
-align-items:center;
-list-style:none;
-perspective:800px;}
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 12px;
+            transform-style: preserve-3d;
+            transition: all 0.5s, z-index 0s 0.1s;
+            outline: 1px solid rgba(243, 183, 43, 0.8);
+            box-shadow: 0 0 30px rgba(243, 183, 43, 0.5);
+        }
 
-.slide {
-position:absolute;
-width:100%;
-height:100%;
-display:flex;
-align-items:center;
-justify-content:center;
-overflow:hidden;
-border-radius:12px;
-transform-style:preserve-3d;
-transition:all 0.5s, z-index 0s 0.1s;
-outline:1px solid rgba(243,183,43,0.8);
-box-shadow:0 0 30px rgba(243,183,43,0.5);}
+        .slide:nth-child(1) {
+            z-index: 0;
+            filter: brightness(40%);
+            transform: translateX(0) scale(0.4) rotateY(0);
+        }
 
-.slide:nth-child(1) {
-z-index:0;
-filter:brightness(40%);
-transform:translateX(0) scale(0.4) rotateY(0);}
+        .slide:nth-child(2) {
+            z-index: 1;
+            filter: brightness(60%);
+            transform: translateX(-200px) scale(0.7) rotateY(40deg);
+        }
 
-.slide:nth-child(2) {
-z-index:1;
-filter:brightness(60%);
-transform:translateX(-200px) scale(0.7) rotateY(40deg);}
+        .slide:nth-child(3) {
+            z-index: 2;
+            filter: brightness(80%);
+            transform: translateX(-120px) scale(0.8) rotateY(40deg);
+        }
 
-.slide:nth-child(3) {
-z-index:2;
-filter:brightness(80%);
-transform:translateX(-120px) scale(0.8) rotateY(40deg);}
+        .slide:nth-child(4) {
+            z-index: 3;
+            filter: brightness(100%);
+            transform: translateX(0) scale(1) rotateY(0deg);
+        }
 
-.slide:nth-child(4) {
-z-index:3;
-filter:brightness(100%);
-transform:translateX(0) scale(1) rotateY(0deg);}
+        .slide:nth-child(5) {
+            z-index: 2;
+            filter: brightness(80%);
+            transform: translateX(120px) scale(0.8) rotateY(-40deg);
+        }
 
-.slide:nth-child(5) {
-z-index:2;
-filter:brightness(80%);
-transform:translateX(120px) scale(0.8) rotateY(-40deg);}
+        .slide:nth-child(6) {
+            z-index: 1;
+            filter: brightness(60%);
+            transform: translateX(200px) scale(0.7) rotateY(-40deg);
+        }
 
-.slide:nth-child(6) {
-z-index:1;
-filter:brightness(60%);
-transform:translateX(200px) scale(0.7) rotateY(-40deg);}
+        .slide:nth-child(n+7) {
+            z-index: 0;
+            filter: brightness(40%);
+            transform: translateX(0) scale(0.4);
+        }
 
-.slide:nth-child(n+7) {
-z-index:0;
-filter:brightness(40%);
-transform:translateX(0) scale(0.4);}
+        .image {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
-.image {
-position:absolute;
-width:100%;
-height:100%;
-object-fit:cover;}
+        .details-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: linear-gradient(to left, transparent 20%, rgba(0, 0, 0, 1) 100%);
+        }
 
-.details-container {
-position:absolute;
-width:100%;
-height:100%;
-padding:30px;
-display:flex;
-flex-direction:column;
-gap:10px;
-background:linear-gradient(to left, transparent 20%, rgba(0,0,0,1) 100%);}
+        .details {
+            position: relative;
+            display: flex;
+            align-items: start;
+            flex-direction: column;
+            gap: 4px;
+        }
 
-.details {
-position:relative;
-display:flex;
-align-items:start;
-flex-direction:column;
-gap:4px;}
+        .details h1 {
+            position: relative;
+            font-size: 1.3rem;
+            font-weight: 1000;
+            color: #fff;
+            text-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+        }
 
-.details h1 {
-position:relative;
-font-size:1.3rem;
-font-weight:1000;
-color:#fff;
-text-shadow:0 2px 3px rgba(0,0,0,0.5);}
+        .details h1:nth-child(3) {
+            color: #F3B72B;
+        }
 
-.details h1:nth-child(3) {
-color:#F3B72B;}
+        .details p {
+            position: relative;
+            width: 50%;
+            margin-top: 5px;
+            line-height: 18px;
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #fff;
+            text-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+        }
 
-.details p {
-position:relative;
-width:50%;
-margin-top:5px;
-line-height:18px;
-font-size:0.7rem;
-font-weight:400;
-color:#fff;
-text-shadow:0 2px 3px rgba(0,0,0,0.5);}
+        .details .button-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: start;
+            margin-right: auto;
+            margin-top: 10px;
+            opacity: 0;
+            transform: scale(0.8);
+        }
 
-.details .button-container {
-position:relative;
-display:flex;
-align-items:center;
-justify-content:start;
-margin-right:auto;
-margin-top:10px;
-opacity:0;
-transform:scale(0.8);}
+        .details button {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            transition: 0.3s;
+            cursor: pointer;
+            pointer-events: auto;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.6);
+            background: linear-gradient(to right, #FDB411, #FED054);
+        }
 
-.details button {
-position:relative;
-display:flex;
-align-items:center;
-justify-content:center;
-gap:5px;
-border:none;
-padding:8px 16px;
-border-radius:30px;
-transition:0.3s;
-cursor:pointer;
-pointer-events:auto;
-box-shadow:0 5px 10px rgba(0,0,0,0.6);
-background:linear-gradient(to right,#FDB411,#FED054);}
+        .details button span {
+            position: relative;
+            color: #000;
+            font-size: 0.55rem;
+            font-weight: 800;
+        }
 
-.details button span {
-position:relative;
-color:#000;
-font-size:0.55rem;
-font-weight:800;}
+        .details button img {
+            position: relative;
+            width: 14px;
+            height: 14px;
+        }
 
-.details button img {
-position:relative;
-width:14px;
-height:14px;}
+        .slide ul {
+            position: absolute;
+            bottom: 0;
+            height: 50px;
+            padding: 15px;
+            width: 100%;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
 
-.slide ul {
-position:absolute;
-bottom:0;
-height:50px;
-padding:15px;
-width:100%;
-list-style:none;
-display:flex;
-align-items:center;
-justify-content:center;
-gap:10px;}
+        .slide .curve {
+            position: absolute;
+            bottom: 0;
+        }
 
-.slide .curve {
-position:absolute;
-bottom:0;}
+        .slide ul li {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
 
-.slide ul li {
-position:relative;
-display:flex;
-align-items:center;
-justify-content:center;
-gap:10px;}
+        .slide ul li .icon {
+            position: relative;
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right, #FDB411, #FED054);
+        }
 
-.slide ul li .icon {
-position:relative;
-width:27px;
-height:27px;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-background:linear-gradient(to right,#FDB411,#FED054);}
+        .slide ul li span {
+            position: relative;
+            color: #000;
+            font-size: 0.55rem;
+            font-weight: 600;
+        }
 
-.slide ul li span {
-position:relative;
-color:#000;
-font-size:0.55rem;
-font-weight:600;}
+        .slide:nth-child(4) .details .button-container {
+            animation: PopUp 0.4s 0.4s forwards;
+        }
 
-.slide:nth-child(4) .details .button-container {
-animation:PopUp 0.4s 0.4s forwards;}
+        @keyframes PopUp {
+            0% {
+                transform: scale(0.8);
+                opacity: 1;
+            }
 
-@keyframes PopUp {
-0%{transform:scale(0.8);opacity:1;}
-50%{transform:scale(1.2);opacity:1;}
-100%{transform:scale(1);opacity:1;}}
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
 
-</style>
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
 
 </head>
 
 <body>
 
-<div class="Wrapper">
+    <div class="Wrapper">
 
-<div class="container">
+        <div class="container">
 
-<ul class="slider"></ul>
+            <ul class="slider"></ul>
 
-</div>
+        </div>
 
-</div>
+    </div>
 
-<script src="JS/OfferCarousel.js"></script>
+    <script src="JS/OfferCarousel.js"></script>
 
 </body>
 
