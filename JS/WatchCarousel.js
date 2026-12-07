@@ -2,17 +2,17 @@ const carousel = document.querySelector(".carousel");
 
 const slides = [
 
- {image: "Watches/watch1.png", title: "Fossil", description: "Rose Gold Chronograph", icon1: "Watches/Icon1.svg",  text1: "Rose Gold Finish", icon2: "Watches/Icon3.svg",  text2: "Stainless Steel Bracelet", icon3: "Watches/Icon2.svg",  text3: "Comes with Gift Box", price: "$ 249", state: "active"},
- {image: "Watches/watch2.png", title: "Tissot", description: "Elegant Black Floral", icon1: "Watches/Icon3.svg",  text1: "Two-Tone Stainless Steel", icon2: "Watches/Icon4.svg",  text2: "Water Resistant (50m)", icon3: "Watches/Icon2.svg",  text3: "Comes with Gift Box", price: "$ 399", state: ""},
- {image: "Watches/watch3.png", title: "Michael Kors", description: "Jaryn Gold Crystals", icon1: "Watches/Icon3.svg",  text1: "Gold-Tone Stainless Steel", icon2: "Watches/Icon1.svg",  text2: "Crystal Embellished", icon3: "Watches/Icon2.svg",  text3: "Comes with Gift Box", price: "$ 299", state: ""},
- {image: "Watches/watch4.png", title: "Michael Kors", description: "Rose Gold Chronograph", icon1: "Watches/Icon3.svg",  text1: "Rose Gold-Tone Stainless Steel", icon2: "Watches/Icon1.svg",  text2: "Crystal-Embellished Bezel", icon3: "Watches/Icon2.svg",  text3: "Comes with Gift Box", price: "$ 269", state: ""},
- {image: "Watches/watch5.png", title: "Tissot", description: "Rose Gold Two-Tone", icon1: "Watches/Icon1.svg",  text1: "Crystal-Embellished Bezel", icon2: "Watches/Icon4.svg",  text2: "Water Resistant (50m)", icon3: "Watches/Icon2.svg",  text3: "Comes with Gift Box", price: "$ 495", state: ""},
- {image: "Watches/watch6.png", title: "Fossil", description: "Two-Tone Chronograph", icon1: "Watches/Icon3.svg",  text1: "Gold-Tone Stainless Steel", icon2: "Watches/Icon4.svg",  text2: "Water Resistant (50m)", icon3: "Watches/Icon2.svg",  text3: "Comes with Gift Box", price: "$ 259", state: ""}
- 
+    { image: "Watches/watch1.png", title: "Fossil", description: "Rose Gold Chronograph", icon1: "Watches/Icon1.svg", text1: "Rose Gold Finish", icon2: "Watches/Icon3.svg", text2: "Stainless Steel Bracelet", icon3: "Watches/Icon2.svg", text3: "Comes with Gift Box", price: "$ 249", state: "active" },
+    { image: "Watches/watch2.png", title: "Tissot", description: "Elegant Black Floral", icon1: "Watches/Icon3.svg", text1: "Two-Tone Stainless Steel", icon2: "Watches/Icon4.svg", text2: "Water Resistant (50m)", icon3: "Watches/Icon2.svg", text3: "Comes with Gift Box", price: "$ 399", state: "" },
+    { image: "Watches/watch3.png", title: "Michael Kors", description: "Jaryn Gold Crystals", icon1: "Watches/Icon3.svg", text1: "Gold-Tone Stainless Steel", icon2: "Watches/Icon1.svg", text2: "Crystal Embellished", icon3: "Watches/Icon2.svg", text3: "Comes with Gift Box", price: "$ 299", state: "" },
+    { image: "Watches/watch4.png", title: "Michael Kors", description: "Rose Gold Chronograph", icon1: "Watches/Icon3.svg", text1: "Rose Gold-Tone Stainless Steel", icon2: "Watches/Icon1.svg", text2: "Crystal-Embellished Bezel", icon3: "Watches/Icon2.svg", text3: "Comes with Gift Box", price: "$ 269", state: "" },
+    { image: "Watches/watch5.png", title: "Tissot", description: "Rose Gold Two-Tone", icon1: "Watches/Icon1.svg", text1: "Crystal-Embellished Bezel", icon2: "Watches/Icon4.svg", text2: "Water Resistant (50m)", icon3: "Watches/Icon2.svg", text3: "Comes with Gift Box", price: "$ 495", state: "" },
+    { image: "Watches/watch6.png", title: "Fossil", description: "Two-Tone Chronograph", icon1: "Watches/Icon3.svg", text1: "Gold-Tone Stainless Steel", icon2: "Watches/Icon4.svg", text2: "Water Resistant (50m)", icon3: "Watches/Icon2.svg", text3: "Comes with Gift Box", price: "$ 259", state: "" }
+
 ];
 
 
-slides.forEach((slide,index) => {
+slides.forEach((slide, index) => {
 
     carousel.innerHTML += `
 
@@ -78,12 +78,12 @@ const Cards = document.querySelectorAll(".card");
 
 Cards.forEach(Card => {
 
-Card.addEventListener("click",() => {
+    Card.addEventListener("click", () => {
 
-document.querySelector(".card.active").classList.remove("active");
-Card.classList.add("active");
+        document.querySelector(".card.active").classList.remove("active");
+        Card.classList.add("active");
 
-});
+    });
 
 });
 
@@ -92,14 +92,14 @@ const positions = [-60, -170, -280, -390, -460, 0];
 
 function demo() {
 
-cards.forEach((card, i) => {
-    setTimeout(() => {
-        Cards[card].click();
-        carousel.style.transform = `translateX(${positions[i]}px)`;
-    }, (i + 1) * 2000);
-});
+    cards.forEach((card, i) => {
+        setTimeout(() => {
+            Cards[card].click();
+            carousel.style.transform = `translateX(${positions[i]}px)`;
+        }, (i + 1) * 2000);
+    });
 
 }
 
 demo();
-setInterval(() => {demo();},12000);
+setInterval(() => { demo(); }, 12000);
