@@ -2,14 +2,14 @@ const carousel = document.querySelector(".carousel");
 
 const slides = [
 
- {width: "70%", number: "S1 active", image: "Roses/bouquet1.png", badge: "flex", title: "Pink Roses",  text: "Ftesh & Cheerful", description: "Delicate pink roses with a charming touch.", price: "$24"},
- {width: "18%", number: "S2", image: "Roses/bouquet2.png", badge: "none", title: "Red Roses",  text: "Passionate & Romantic", description: "Rich red roses for expressing true love.", price: "$31"},
- {width: "12%", number: "S3", image: "Roses/bouquet3.png", badge: "flex", title: "White Roses",  text: "Pure & Elegant", description: "Elegant white roses for pure moments.", price: "$27"}
- 
+    { width: "70%", number: "S1 active", image: "Roses/bouquet1.png", badge: "flex", title: "Pink Roses", text: "Ftesh & Cheerful", description: "Delicate pink roses with a charming touch.", price: "$24" },
+    { width: "18%", number: "S2", image: "Roses/bouquet2.png", badge: "none", title: "Red Roses", text: "Passionate & Romantic", description: "Rich red roses for expressing true love.", price: "$31" },
+    { width: "12%", number: "S3", image: "Roses/bouquet3.png", badge: "flex", title: "White Roses", text: "Pure & Elegant", description: "Elegant white roses for pure moments.", price: "$27" }
+
 ];
 
 
-slides.forEach((slide,index) => {
+slides.forEach((slide, index) => {
 
     carousel.innerHTML += `
 
@@ -92,16 +92,16 @@ Cards.forEach((card, i) => {
 
 function demo() {
 
-const cards = [0, 1, 2];
+    const cards = [0, 1, 2];
 
-cards.forEach((card, i) => {
-    setTimeout(() => {
-        Cards[card].click();
-    }, (i + 1) * 2200);
-});
+    cards.forEach((card, i) => {
+        setTimeout(() => {
+            Cards[card].click();
+        }, (i + 1) * 2200);
+    });
 
 }
 
 demo();
 
-setInterval(() => {demo();},6600);
+setInterval(() => { demo(); }, 6600);
